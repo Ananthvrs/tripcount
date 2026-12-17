@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>மட்டை நடக்கணக்கு - நடை மற்றும் லோடு கணக்குப் புத்தகம்</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Tamil -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tamil: ['"Noto Sans Tamil"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        earth: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Tamil', sans-serif;
+            background-color: #f4f7f4;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom scrollbar for clean mobile look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Hide number input arrows */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-24 md:pb-10">
+
+    <!-- Top Header -->
+    <header class="bg-gradient-to-r from-brand-800 via-brand-700 to-brand-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-earth-500 rounded-xl flex items-center justify-center shadow-inner text-white text-xl">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold leading-tight tracking-wide">மட்டை நடக்கணக்கு</h1>
+                    <p class="text-xs text-brand-100 opacity-90">லோடு மற்றும் நடை கணக்குப் புத்தகம்</p>
+                </div>
+            </div>
+            <button onclick="copyWhatsAppReport()" class="bg-white/15 hover:bg-white/25 active:scale-95 transition px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border border-white/20" title="வாட்ஸ்அப் அறிக்கை நகலெடுக்க">
+                <i class="fa-brands fa-whatsapp text-base text-green-300"></i>
+                <span class="hidden sm:inline">அறிக்கை நகலெடு</span>
+            </button>
+        </div>
+
+        <!-- Navigation Tabs (Desktop Top / Sticky Sub-header) -->
+        <div class="max-w-4xl mx-auto px-2 sm:px-4 flex border-t border-white/10">
+            <button onclick="switchTab('daily')" id="tab-daily" class="tab-btn flex-1 py-2.5 text-sm font-semibold border-b-4 border-earth-400 text-white flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-calendar-day"></i> தினசரி நடை
+            </button>
+            <button onclick="switchTab('history')" id="tab-history" class="tab-btn flex-1 py-2.5 text-sm font-semibold border-b-4 border-transparent text-brand-100 hover:text-white flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-clock-rotate-left"></i> தேதி வாரியாக
+            </button>
+            <button onclick="switchTab('manage')" id="tab-manage" class="tab-btn flex-1 py-2.5 text-sm font-semibold border-b-4 border-transparent text-brand-100 hover:text-white flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-gear"></i> வண்டி & டிரைவர்
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-4 space-y-4">
+
+        <!-- ==================== TAB 1: DAILY TRIPS ==================== -->
+        <section id="view-daily" class="space-y-4 fade-in">
+            
+            <!-- Date Sync & Quick Navigation Card -->
+            <div class="bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center">
+                            <i class="fa-regular fa-calendar-check"></i>
+                        </span>
+                        <div>
+                            <div class="text-xs text-slate-500 font-medium">தேர்ந்தெடுக்கப்பட்ட தேதி</div>
+                            <div id="display-date-tamil" class="text-base font-bold text-slate-800">இன்று</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="changeDateByOffset(-1)" class="flex-1 sm:flex-none px-3 py-2 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 rounded-xl text-xs sm:text-sm font-semibold transition">
+                            <i class="fa-solid fa-chevron-left mr-1"></i> நேற்று
+                        </button>
+                        <button onclick="setToday()" id="btn-today" class="flex-1 sm:flex-none px-3.5 py-2 bg-brand-600 hover:bg-brand-700 active:scale-95 text-white rounded-xl text-xs sm:text-sm font-semibold transition shadow-sm">
+                            இன்று
+                        </button>
+                        <button onclick="changeDateByOffset(1)" class="flex-1 sm:flex-none px-3 py-2 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 rounded-xl text-xs sm:text-sm font-semibold transition">
+                            நாளை <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                        <input type="date" id="date-picker" onchange="onDatePickerChange(this.value)" 
+                            class="w-full sm:w-auto px-3 py-1.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-slate-50">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary KPI Cards -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                <div class="bg-gradient-to-br from-brand-600 to-brand-700 text-white rounded-2xl p-3 sm:p-4 shadow-sm">
+                    <div class="flex items-center justify-between opacity-90 mb-1">
+                        <span class="text-xs sm:text-sm font-medium">மொத்த நடைகள்</span>
+                        <i class="fa-solid fa-route text-brand-200"></i>
+                    </div>
+                    <div id="stat-total-trips" class="text-2xl sm:text-3xl font-extrabold">0</div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-earth-500 to-earth-600 text-white rounded-2xl p-3 sm:p-4 shadow-sm">
+                    <div class="flex items-center justify-between opacity-90 mb-1">
+                        <span class="text-xs sm:text-sm font-medium">வண்டிகள்</span>
+                        <i class="fa-solid fa-truck text-earth-100"></i>
+                    </div>
+                    <div id="stat-active-vehicles" class="text-2xl sm:text-3xl font-extrabold">0</div>
+                </div>
+                
+                <div class="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 mb-1">
+                        <span class="text-xs sm:text-sm font-medium">அள்ளும் முறை</span>
+                        <i class="fa-solid fa-tractor text-brand-600"></i>
+                    </div>
+                    <div id="stat-loader-breakdown" class="text-xs sm:text-sm font-bold text-slate-800 space-y-0.5 leading-snug">
+                        <div>JCB: <span id="stat-jcb-count" class="text-brand-700">0</span></div>
+                        <div>ஆள்: <span id="stat-manual-count" class="text-earth-700">0</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add / Edit Trip Form Card -->
+            <div id="trip-form-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+                    <h2 class="font-bold text-slate-800 flex items-center gap-2 text-base">
+                        <span class="w-7 h-7 rounded-lg bg-brand-600 text-white flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-plus" id="form-icon"></i>
+                        </span>
+                        <span id="form-title">புதிய நடை சேர்</span>
+                    </h2>
+                    <button type="button" id="btn-cancel-edit" onclick="cancelEdit()" class="hidden text-xs font-semibold text-red-600 hover:text-red-700 bg-red-50 px-3 py-1 rounded-lg">
+                        ரத்து செய்
+                    </button>
+                </div>
+
+                <form id="trip-form" onsubmit="handleTripSubmit(event)" class="p-4 space-y-4">
+                    <input type="hidden" id="edit-trip-id">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Vehicle Number -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                <i class="fa-solid fa-truck-pickup text-brand-600 mr-1"></i> வண்டி நம்பர் *
+                            </label>
+                            <select id="input-vehicle" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                                <!-- Populated via JS -->
+                            </select>
+                        </div>
+
+                        <!-- Driver Name -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                <i class="fa-solid fa-id-card text-brand-600 mr-1"></i> டிரைவர் பெயர் *
+                            </label>
+                            <select id="input-driver" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                                <!-- Populated via JS -->
+                            </select>
+                        </div>
+
+                        <!-- Loader / Method -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                <i class="fa-solid fa-people-carry-box text-earth-600 mr-1"></i> அள்ளி போடுபவர் / முறை *
+                            </label>
+                            <select id="input-loader" required onchange="onLoaderChange(this.value)" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                                <!-- Populated via JS -->
+                            </select>
+                            <input type="text" id="input-loader-custom" placeholder="புதிய பெயர் அல்லது முறை எழுதவும்" class="hidden mt-2 w-full px-3 py-2 bg-white border border-earth-400 rounded-xl text-sm focus:ring-2 focus:ring-earth-500 outline-none">
+                        </div>
+
+                        <!-- Trip Number & Time -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                    <i class="fa-solid fa-hashtag text-brand-600 mr-1"></i> நடை எண் *
+                                </label>
+                                <div class="relative">
+                                    <input type="number" id="input-trip-num" min="1" max="100" required 
+                                        class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-brand-500 outline-none">
+                                    <span class="absolute right-3 top-2.5 text-xs text-slate-500 font-semibold pointer-events-none">ம் நடை</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                    <i class="fa-regular fa-clock text-brand-600 mr-1"></i> நேரம் *
+                                </label>
+                                <input type="time" id="input-time" required 
+                                    class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-brand-500 outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notes -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                            <i class="fa-regular fa-note-sticky text-slate-500 mr-1"></i> குறிப்பு (விருப்பமானது)
+                        </label>
+                        <input type="text" id="input-notes" placeholder="எ.கா: மேற்கு தோட்டம் / 2-வது பண்ணை / ஆலையை நோக்கி" 
+                            class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="btn-submit-trip" class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2 text-base">
+                        <i class="fa-solid fa-circle-plus"></i> நடை சேர்
+                    </button>
+                </form>
+            </div>
+
+            <!-- Trips List Section -->
+            <div class="space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+                    <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-brand-600"></i>
+                        <span id="list-heading">இன்றைய நடைகள்</span>
+                        <span id="list-count-badge" class="bg-brand-100 text-brand-800 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </h3>
+                    
+                    <!-- Filter Controls -->
+                    <div class="flex items-center gap-2">
+                        <select id="filter-vehicle" onchange="renderTrips()" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="ALL">அனைத்து வண்டிகள்</option>
+                        </select>
+                        <select id="filter-driver" onchange="renderTrips()" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="ALL">அனைத்து டிரைவர்கள்</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Dynamic Trip Cards Container -->
+                <div id="trips-container" class="space-y-2.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: DATE-WISE HISTORY ==================== -->
+        <section id="view-history" class="hidden space-y-4 fade-in">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-800">தேதி வாரியான கணக்கு</h2>
+                    <p class="text-xs text-slate-500">ஒரு தேதியைத் தொட்டால் அன்றைய முழு நடை விவரம் திறக்கும்</p>
+                </div>
+                <button onclick="clearAllDataPrompt()" class="px-3 py-2 bg-red-50 hover:bg-red-100 text-red-700 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-trash-can"></i> அனைத்தையும் அழி
+                </button>
+            </div>
+
+            <div id="history-container" class="space-y-3">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: MANAGE VEHICLES / DRIVERS / LOADERS ==================== -->
+        <section id="view-manage" class="hidden space-y-4 fade-in">
+            
+            <!-- Manage Vehicles -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-truck text-brand-600"></i> வண்டி எண்கள் (Vehicles)
+                </h3>
+                <div class="flex gap-2">
+                    <input type="text" id="new-vehicle-input" placeholder="எ.கா: TN-43-AB-1234 (டாட்டா)" class="flex-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                    <button onclick="addMasterItem('vehicles', 'new-vehicle-input')" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-bold transition">
+                        சேர்
+                    </button>
+                </div>
+                <div id="manage-vehicles-list" class="flex flex-wrap gap-2 pt-1"></div>
+            </div>
+
+            <!-- Manage Drivers -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-id-card text-brand-600"></i> டிரைவர் பெயர்கள் (Drivers)
+                </h3>
+                <div class="flex gap-2">
+                    <input type="text" id="new-driver-input" placeholder="எ.கா: முருகன் / கார்த்திக்" class="flex-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                    <button onclick="addMasterItem('drivers', 'new-driver-input')" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-bold transition">
+                        சேர்
+                    </button>
+                </div>
+                <div id="manage-drivers-list" class="flex flex-wrap gap-2 pt-1"></div>
+            </div>
+
+            <!-- Manage Loaders -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-people-carry-box text-earth-600"></i> அள்ளி போடுபவர் / முறை (Loaders)
+                </h3>
+                <div class="flex gap-2">
+                    <input type="text" id="new-loader-input" placeholder="எ.கா: JCB - ரமேஷ் / ஆள் குழு" class="flex-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                    <button onclick="addMasterItem('loaders', 'new-loader-input')" class="px-4 py-2 bg-earth-600 hover:bg-earth-700 text-white rounded-xl text-sm font-bold transition">
+                        சேர்
+                    </button>
+                </div>
+                <div id="manage-loaders-list" class="flex flex-wrap gap-2 pt-1"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-semibold flex items-center gap-2.5 z-50 transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-green-400"></i>
+        <span id="toast-msg">செயல் முடிந்தது</span>
+    </div>
+
+    <!-- Custom Confirmation Modal (No browser confirm/alert) -->
+    <div id="confirm-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4 fade-in">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3 id="modal-title" class="text-lg font-bold text-slate-800">உறுதிப்படுத்தவும்</h3>
+            </div>
+            <p id="modal-message" class="text-sm text-slate-600 leading-relaxed">இதை நீக்க விரும்புகிறீர்களா?</p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-semibold transition">
+                    வேண்டாம்
+                </button>
+                <button id="modal-confirm-btn" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold transition">
+                    ஆம், நீக்கு
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================= CONSTANTS & STORAGE KEYS =================
+        const STORAGE_KEY = 'mattai_nadai_kanakku_v1';
+
+        const TAMIL_DAYS = ['ஞாயிறு', 'திங்கள்', 'செவ்வாய்', 'புதன்', 'வியாழன்', 'வெள்ளி', 'சனி'];
+        const TAMIL_MONTHS = ['ஜனவரி', 'பிப்ரவரி', 'மார்ச்', 'ஏப்ரல்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆகஸ்ட்', 'செப்டம்பர்', 'அக்டோபர்', 'நவம்பர்', 'டிசம்பர்'];
+
+        // Helper: format Date object to YYYY-MM-DD (local time)
+        function formatDateISO(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        // Helper: get current time HH:MM
+        function getCurrentTimeHM() {
+            const now = new Date();
+            return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        }
+
+        // Helper: Format HH:MM (24h) to readable Tamil 12h time
+        function formatTime12h(timeStr) {
+            if (!timeStr) return '';
+            const [hStr, mStr] = timeStr.split(':');
+            let h = parseInt(hStr, 10);
+            const period = h >= 12 ? 'மாலை/இரவு' : 'காலை';
+            const shortPeriod = h >= 12 ? 'PM' : 'AM';
+            h = h % 12 || 12;
+            return `${h}:${mStr} ${shortPeriod}`;
+        }
+
+        // Helper: Readable Tamil Date
+        function formatDateTamil(isoStr) {
+            const todayISO = formatDateISO(new Date());
+            const yest = new Date(); yest.setDate(yest.getDate() - 1);
+            const tom = new Date(); tom.setDate(tom.getDate() + 1);
+
+            const [y, m, d] = isoStr.split('-').map(Number);
+            const dt = new Date(y, m - 1, d);
+            const base = `${d} ${TAMIL_MONTHS[m - 1]} ${y} (${TAMIL_DAYS[dt.getDay()]})`;
+
+            if (isoStr === todayISO) return `இன்று - ${base}`;
+            if (isoStr === formatDateISO(yest)) return `நேற்று - ${base}`;
+            if (isoStr === formatDateISO(tom)) return `நாளை - ${base}`;
+            return base;
+        }
+
+        // ================= APP STATE =================
+        let state = {
+            selectedDate: formatDateISO(new Date()),
+            vehicles: [
+                'TN-38-AB-1234 (டாட்டா)',
+                'TN-39-CD-5678 (டாட்டா ஏஸ்)',
+                'TN-42-EF-9012 (லாரி)'
+            ],
+            drivers: [
+                'முருகன்',
+                'கார்த்திக்',
+                'செல்வம்',
+                'ரமேஷ்'
+            ],
+            loaders: [
+                'JCB (ஜேசிபி)',
+                'ஆள் / மேனுவல்'
+            ],
+            trips: []
+        };
+
+        let pendingConfirmAction = null;
+
+        // ================= INITIALIZATION & PERSISTENCE =================
+        function loadState() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    state.vehicles = parsed.vehicles || state.vehicles;
+                    state.drivers = parsed.drivers || state.drivers;
+                    state.loaders = parsed.loaders || state.loaders;
+                    state.trips = parsed.trips || [];
+                } catch (e) {
+                    console.error('Failed to parse saved data:', e);
+                }
+            } else {
+                // First load sample data for Today and Yesterday
+                const todayISO = formatDateISO(new Date());
+                const yestDate = new Date();
+                yestDate.setDate(yestDate.getDate() - 1);
+                const yestISO = formatDateISO(yestDate);
+
+                state.trips = [
+                    {
+                        id: Date.now() - 40000,
+                        date: yestISO,
+                        tripNum: 1,
+                        time: '08:15',
+                        vehicle: 'TN-38-AB-1234 (டாட்டா)',
+                        driver: 'முருகன்',
+                        loader: 'JCB (ஜேசிபி)',
+                        notes: 'கிழக்கு தோட்டம்'
+                    },
+                    {
+                        id: Date.now() - 30000,
+                        date: yestISO,
+                        tripNum: 2,
+                        time: '11:30',
+                        vehicle: 'TN-38-AB-1234 (டாட்டா)',
+                        driver: 'முருகன்',
+                        loader: 'JCB (ஜேசிபி)',
+                        notes: 'மேற்கு தோட்டம்'
+                    },
+                    {
+                        id: Date.now() - 20000,
+                        date: todayISO,
+                        tripNum: 1,
+                        time: '07:45',
+                        vehicle: 'TN-38-AB-1234 (டாட்டா)',
+                        driver: 'முருகன்',
+                        loader: 'JCB (ஜேசிபி)',
+                        notes: 'பெரிய தோட்டம் மட்டை'
+                    },
+                    {
+                        id: Date.now() - 10000,
+                        date: todayISO,
+                        tripNum: 2,
+                        time: '09:30',
+                        vehicle: 'TN-39-CD-5678 (டாட்டா ஏஸ்)',
+                        driver: 'கார்த்திக்',
+                        loader: 'ஆள் / மேனுவல்',
+                        notes: 'சாலையோர தோப்பு'
+                    }
+                ];
+                saveState();
+            }
+        }
+
+        function saveState() {
+            const toSave = {
+                vehicles: state.vehicles,
+                drivers: state.drivers,
+                loaders: state.loaders,
+                trips: state.trips
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+        }
+
+        // ================= TOAST & MODAL =================
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+            toastMsg.textContent = msg;
+            toastIcon.className = isError ? 'fa-solid fa-circle-exclamation text-red-400' : 'fa-solid fa-circle-check text-green-400';
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 2600);
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            pendingConfirmAction = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingConfirmAction = null;
+        }
+
+        document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+            if (pendingConfirmAction) pendingConfirmAction();
+            closeConfirmModal();
+        });
+
+        // ================= TAB NAVIGATION =================
+        function switchTab(tabName) {
+            ['daily', 'history', 'manage'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                btn.classList.remove('border-earth-400', 'text-white');
+                btn.classList.add('border-transparent', 'text-brand-100');
+            });
+
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.add('border-earth-400', 'text-white');
+            activeBtn.classList.remove('border-transparent', 'text-brand-100');
+
+            if (tabName === 'history') renderHistory();
+            if (tabName === 'manage') renderManageLists();
+            if (tabName === 'daily') {
+                populateDropdowns();
+                renderTrips();
+            }
+        }
+
+        // ================= DATE NAVIGATION =================
+        function updateDateUI() {
+            document.getElementById('date-picker').value = state.selectedDate;
+            document.getElementById('display-date-tamil').textContent = formatDateTamil(state.selectedDate);
+
+            const todayISO = formatDateISO(new Date());
+            const heading = document.getElementById('list-heading');
+            if (state.selectedDate === todayISO) {
+                heading.textContent = 'இன்றைய நடைகள்';
+            } else {
+                const yest = new Date(); yest.setDate(yest.getDate() - 1);
+                const tom = new Date(); tom.setDate(tom.getDate() + 1);
+                if (state.selectedDate === formatDateISO(yest)) heading.textContent = 'நேற்றைய நடைகள்';
+                else if (state.selectedDate === formatDateISO(tom)) heading.textContent = 'நாளைய நடைகள்';
+                else heading.textContent = `${state.selectedDate} அன்றைய நடைகள்`;
+            }
+
+            suggestNextTripNumber();
+            renderTrips();
+        }
+
+        function setToday() {
+            state.selectedDate = formatDateISO(new Date());
+            cancelEdit();
+            updateDateUI();
+        }
+
+        function changeDateByOffset(days) {
+            const [y, m, d] = state.selectedDate.split('-').map(Number);
+            const dt = new Date(y, m - 1, d);
+            dt.setDate(dt.getDate() + days);
+            state.selectedDate = formatDateISO(dt);
+            cancelEdit();
+            updateDateUI();
+        }
+
+        function onDatePickerChange(val) {
+            if (!val) return;
+            state.selectedDate = val;
+            cancelEdit();
+            updateDateUI();
+        }
+
+        function jumpToDate(isoDate) {
+            state.selectedDate = isoDate;
+            switchTab('daily');
+            updateDateUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ================= DROPDOWNS & FORM =================
+        function populateDropdowns() {
+            const vSel = document.getElementById('input-vehicle');
+            const dSel = document.getElementById('input-driver');
+            const lSel = document.getElementById('input-loader');
+
+            const fVSel = document.getElementById('filter-vehicle');
+            const fDSel = document.getElementById('filter-driver');
+
+            const prevV = vSel.value;
+            const prevD = dSel.value;
+            const prevL = lSel.value;
+            const prevFV = fVSel.value || 'ALL';
+            const prevFD = fDSel.value || 'ALL';
+
+            vSel.innerHTML = state.vehicles.map(v => `<option value="${v}">${v}</option>`).join('');
+            dSel.innerHTML = state.drivers.map(d => `<option value="${d}">${d}</option>`).join('');
+            lSel.innerHTML = state.loaders.map(l => `<option value="${l}">${l}</option>`).join('') +
+                `<option value="__CUSTOM__">+ பிறர் / புதிய பெயர் எழுத...</option>`;
+
+            if (state.vehicles.includes(prevV)) vSel.value = prevV;
+            if (state.drivers.includes(prevD)) dSel.value = prevD;
+            if (state.loaders.includes(prevL)) lSel.value = prevL;
+
+            fVSel.innerHTML = `<option value="ALL">அனைத்து வண்டிகள்</option>` + state.vehicles.map(v => `<option value="${v}">${v}</option>`).join('');
+            fDSel.innerHTML = `<option value="ALL">அனைத்து டிரைவர்கள்</option>` + state.drivers.map(d => `<option value="${d}">${d}</option>`).join('');
+
+            fVSel.value = (prevFV === 'ALL' || state.vehicles.includes(prevFV)) ? prevFV : 'ALL';
+            fDSel.value = (prevFD === 'ALL' || state.drivers.includes(prevFD)) ? prevFD : 'ALL';
+        }
+
+        function onLoaderChange(val) {
+            const customInput = document.getElementById('input-loader-custom');
+            if (val === '__CUSTOM__') {
+                customInput.classList.remove('hidden');
+                customInput.required = true;
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+                customInput.required = false;
+                customInput.value = '';
+            }
+        }
+
+        function suggestNextTripNumber() {
+            if (document.getElementById('edit-trip-id').value) return; // editing
+            const dayTrips = state.trips.filter(t => t.date === state.selectedDate);
+            const maxNum = dayTrips.reduce((max, t) => Math.max(max, Number(t.tripNum) || 0), 0);
+            document.getElementById('input-trip-num').value = maxNum + 1;
+        }
+
+        function handleTripSubmit(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-trip-id').value;
+            const vehicle = document.getElementById('input-vehicle').value;
+            const driver = document.getElementById('input-driver').value;
+            let loader = document.getElementById('input-loader').value;
+            const customLoader = document.getElementById('input-loader-custom').value.trim();
+
+            if (loader === '__CUSTOM__') {
+                if (!customLoader) {
+                    showToast('அள்ளி போடுபவர் பெயரை எழுதவும்', true);
+                    return;
+                }
+                loader = customLoader;
+                if (!state.loaders.includes(loader)) {
+                    state.loaders.push(loader);
+                    populateDropdowns();
+                }
+            }
+
+            const tripNum = parseInt(document.getElementById('input-trip-num').value, 10) || 1;
+            const time = document.getElementById('input-time').value || getCurrentTimeHM();
+            const notes = document.getElementById('input-notes').value.trim();
+
+            if (editId) {
+                const idx = state.trips.findIndex(t => String(t.id) === String(editId));
+                if (idx !== -1) {
+                    state.trips[idx] = {
+                        ...state.trips[idx],
+                        tripNum,
+                        time,
+                        vehicle,
+                        driver,
+                        loader,
+                        notes
+                    };
+                    showToast(`${tripNum}ம் நடை வெற்றிகரமாகத் திருத்தப்பட்டது`);
+                }
+                cancelEdit();
+            } else {
+                const newTrip = {
+                    id: Date.now(),
+                    date: state.selectedDate,
+                    tripNum,
+                    time,
+                    vehicle,
+                    driver,
+                    loader,
+                    notes
+                };
+                state.trips.push(newTrip);
+                showToast(`${tripNum}ம் நடை சேர்க்கப்பட்டது!`);
+                document.getElementById('input-notes').value = '';
+                document.getElementById('input-time').value = getCurrentTimeHM();
+                document.getElementById('input-loader-custom').value = '';
+                document.getElementById('input-loader-custom').classList.add('hidden');
+            }
+
+            saveState();
+            suggestNextTripNumber();
+            renderTrips();
+        }
+
+        function editTrip(id) {
+            const trip = state.trips.find(t => t.id === id);
+            if (!trip) return;
+
+            document.getElementById('edit-trip-id').value = trip.id;
+            document.getElementById('input-vehicle').value = trip.vehicle;
+            document.getElementById('input-driver').value = trip.driver;
+            
+            if (state.loaders.includes(trip.loader)) {
+                document.getElementById('input-loader').value = trip.loader;
+                onLoaderChange(trip.loader);
+            } else {
+                document.getElementById('input-loader').value = '__CUSTOM__';
+                onLoaderChange('__CUSTOM__');
+                document.getElementById('input-loader-custom').value = trip.loader;
+            }
+
+            document.getElementById('input-trip-num').value = trip.tripNum;
+            document.getElementById('input-time').value = trip.time;
+            document.getElementById('input-notes').value = trip.notes || '';
+
+            document.getElementById('form-title').textContent = `${trip.tripNum}ம் நடையைத் திருத்து`;
+            document.getElementById('form-icon').className = 'fa-solid fa-pen';
+            document.getElementById('btn-submit-trip').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> மாற்றத்தை சேமி';
+            document.getElementById('btn-submit-trip').className = 'w-full py-3.5 bg-earth-600 hover:bg-earth-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2 text-base';
+            document.getElementById('btn-cancel-edit').classList.remove('hidden');
+
+            document.getElementById('trip-form-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function cancelEdit() {
+            document.getElementById('edit-trip-id').value = '';
+            document.getElementById('form-title').textContent = 'புதிய நடை சேர்';
+            document.getElementById('form-icon').className = 'fa-solid fa-plus';
+            document.getElementById('btn-submit-trip').innerHTML = '<i class="fa-solid fa-circle-plus"></i> நடை சேர்';
+            document.getElementById('btn-submit-trip').className = 'w-full py-3.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2 text-base';
+            document.getElementById('btn-cancel-edit').classList.add('hidden');
+            document.getElementById('input-notes').value = '';
+            document.getElementById('input-time').value = getCurrentTimeHM();
+            document.getElementById('input-loader-custom').classList.add('hidden');
+            suggestNextTripNumber();
+        }
+
+        function deleteTrip(id) {
+            openConfirmModal(
+                'நடையை நீக்கவா?',
+                'இந்த நடைக்கணக்குப் பதிவை நிரந்தரமாக நீக்க விரும்புகிறீர்களா?',
+                () => {
+                    state.trips = state.trips.filter(t => t.id !== id);
+                    saveState();
+                    suggestNextTripNumber();
+                    renderTrips();
+                    showToast('நடை நீக்கப்பட்டது');
+                }
+            );
+        }
+
+        // ================= RENDER TRIPS & STATS =================
+        function renderTrips() {
+            const container = document.getElementById('trips-container');
+            const filterV = document.getElementById('filter-vehicle').value;
+            const filterD = document.getElementById('filter-driver').value;
+
+            const dayTrips = state.trips
+                .filter(t => t.date === state.selectedDate)
+                .sort((a, b) => a.tripNum - b.tripNum || a.time.localeCompare(b.time));
+
+            // Update KPIs based on ALL trips for that date
+            document.getElementById('stat-total-trips').textContent = dayTrips.length;
+            const activeVehicles = new Set(dayTrips.map(t => t.vehicle)).size;
+            document.getElementById('stat-active-vehicles').textContent = activeVehicles;
+
+            const jcbCount = dayTrips.filter(t => t.loader.toUpperCase().includes('JCB') || t.loader.includes('ஜேசிபி')).length;
+            const manualCount = dayTrips.length - jcbCount;
+            document.getElementById('stat-jcb-count').textContent = jcbCount;
+            document.getElementById('stat-manual-count').textContent = manualCount;
+
+            // Filtered view
+            const filtered = dayTrips.filter(t => {
+                if (filterV !== 'ALL' && t.vehicle !== filterV) return false;
+                if (filterD !== 'ALL' && t.driver !== filterD) return false;
+                return true;
+            });
+
+            document.getElementById('list-count-badge').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+                        <div class="w-14 h-14 mx-auto bg-slate-100 rounded-full flex items-center justify-center text-slate-400 text-2xl mb-3">
+                            <i class="fa-solid fa-truck-moving"></i>
+                        </div>
+                        <p class="font-bold text-slate-700">இந்த தேதியில் நடைகள் எதுவும் பதிவு செய்யப்படவில்லை</p>
+                        <p class="text-xs text-slate-500 mt-1">மேலே உள்ள படிவத்தைப் பயன்படுத்தி புதிய நடை சேர்க்கவும்.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(trip => {
+                const isJCB = trip.loader.toUpperCase().includes('JCB') || trip.loader.includes('ஜேசிபி');
+                const loaderBadgeClass = isJCB 
+                    ? 'bg-amber-100 text-amber-800 border-amber-200' 
+                    : 'bg-sky-100 text-sky-800 border-sky-200';
+                const loaderIcon = isJCB ? 'fa-tractor' : 'fa-people-carry-box';
+
+                return `
+                    <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-200 hover:border-brand-300 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <!-- Trip Number Badge -->
+                            <div class="w-14 h-14 shrink-0 rounded-2xl bg-brand-50 border border-brand-200 text-brand-800 flex flex-col items-center justify-center leading-none">
+                                <span class="text-xl font-extrabold">${trip.tripNum}</span>
+                                <span class="text-[10px] font-bold mt-0.5">ம் நடை</span>
+                            </div>
+
+                            <!-- Details -->
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-bold text-slate-800 text-sm sm:text-base">${trip.vehicle}</span>
+                                    <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md flex items-center gap-1">
+                                        <i class="fa-regular fa-clock"></i> ${formatTime12h(trip.time)}
+                                    </span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600">
+                                    <span class="font-semibold flex items-center gap-1">
+                                        <i class="fa-solid fa-id-card text-brand-600"></i> ${trip.driver}
+                                    </span>
+                                    <span class="px-2 py-0.5 rounded-lg border text-xs font-bold flex items-center gap-1 ${loaderBadgeClass}">
+                                        <i class="fa-solid ${loaderIcon}"></i> ${trip.loader}
+                                    </span>
+                                </div>
+                                ${trip.notes ? `<div class="text-xs text-slate-500 flex items-center gap-1"><i class="fa-regular fa-note-sticky"></i> ${trip.notes}</div>` : ''}
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="flex items-center justify-end gap-2 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-100">
+                            <button onclick="editTrip(${trip.id})" class="px-3 py-1.5 bg-slate-100 hover:bg-earth-100 hover:text-earth-800 text-slate-700 rounded-xl text-xs font-bold transition flex items-center gap-1">
+                                <i class="fa-solid fa-pen"></i> திருத்து
+                            </button>
+                            <button onclick="deleteTrip(${trip.id})" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl text-xs font-bold transition flex items-center gap-1">
+                                <i class="fa-solid fa-trash-can"></i> நீக்கு
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ================= HISTORY TAB =================
+        function renderHistory() {
+            const container = document.getElementById('history-container');
+            const grouped = {};
+
+            state.trips.forEach(t => {
+                if (!grouped[t.date]) grouped[t.date] = [];
+                grouped[t.date].push(t);
+            });
+
+            const sortedDates = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
+
+            if (sortedDates.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+                        <p class="font-bold text-slate-700">இன்னும் எந்த தேதியிலும் கணக்குப் பதிவு இல்லை</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = sortedDates.map(date => {
+                const list = grouped[date];
+                const jcbCount = list.filter(t => t.loader.toUpperCase().includes('JCB') || t.loader.includes('ஜேசிபி')).length;
+                const vehicles = [...new Set(list.map(t => t.vehicle))].length;
+
+                return `
+                    <div onclick="jumpToDate('${date}')" class="cursor-pointer bg-white rounded-2xl p-4 shadow-sm border border-slate-200 hover:border-brand-500 transition flex items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="font-bold text-slate-800 text-sm sm:text-base">${formatDateTamil(date)}</div>
+                            <div class="text-xs text-slate-500 flex flex-wrap items-center gap-3">
+                                <span><i class="fa-solid fa-truck text-earth-500 mr-1"></i> ${vehicles} வண்டிகள்</span>
+                                <span><i class="fa-solid fa-tractor text-brand-600 mr-1"></i> JCB: ${jcbCount}</span>
+                                <span><i class="fa-solid fa-people-carry-box text-sky-600 mr-1"></i> ஆள்: ${list.length - jcbCount}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="text-right">
+                                <div class="text-2xl font-extrabold text-brand-700 leading-none">${list.length}</div>
+                                <div class="text-[11px] font-bold text-slate-500">நடைகள்</div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ================= MANAGE MASTER DATA =================
+        function renderManageLists() {
+            const buildChips = (key, containerId) => {
+                const el = document.getElementById(containerId);
+                el.innerHTML = state[key].map((item, idx) => `
+                    <span class="inline-flex items-center gap-2 bg-slate-100 border border-slate-200 text-slate-800 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold">
+                        ${item}
+                        <button onclick="removeMasterItem('${key}', ${idx})" class="text-slate-400 hover:text-red-600 transition" title="நீக்கு">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </span>
+                `).join('');
+            };
+
+            buildChips('vehicles', 'manage-vehicles-list');
+            buildChips('drivers', 'manage-drivers-list');
+            buildChips('loaders', 'manage-loaders-list');
+        }
+
+        function addMasterItem(key, inputId) {
+            const input = document.getElementById(inputId);
+            const val = input.value.trim();
+            if (!val) return;
+            if (state[key].includes(val)) {
+                showToast('இது ஏற்கனவே பட்டியலில் உள்ளது', true);
+                return;
+            }
+            state[key].push(val);
+            input.value = '';
+            saveState();
+            renderManageLists();
+            populateDropdowns();
+            showToast('புதிய விவரம் சேர்க்கப்பட்டது');
+        }
+
+        function removeMasterItem(key, index) {
+            if (state[key].length <= 1) {
+                showToast('குறைந்தது ஒரு விவரமாவது பட்டியலில் இருக்க வேண்டும்', true);
+                return;
+            }
+            state[key].splice(index, 1);
+            saveState();
+            renderManageLists();
+            populateDropdowns();
+            showToast('நீக்கப்பட்டது');
+        }
+
+        // ================= WHATSAPP EXPORT =================
+        function copyWhatsAppReport() {
+            const dayTrips = state.trips
+                .filter(t => t.date === state.selectedDate)
+                .sort((a, b) => a.tripNum - b.tripNum);
+
+            if (dayTrips.length === 0) {
+                showToast('இந்த தேதியில் நகலெடுக்க நடைகள் இல்லை', true);
+                return;
+            }
+
+            let text = `*மட்டை நடக்கணக்கு அறிக்கை*\n`;
+            text += `தேதி: ${formatDateTamil(state.selectedDate)}\n`;
+            text += `மொத்த நடைகள்: *${dayTrips.length}*\n`;
+            text += `------------------------\n`;
+
+            dayTrips.forEach(t => {
+                text += `${t.tripNum}ம் நடை (${formatTime12h(t.time)})\n`;
+                text += `வண்டி: ${t.vehicle}\n`;
+                text += `டிரைவர்: ${t.driver} | அள்ளிய முறை: ${t.loader}\n`;
+                if (t.notes) text += `குறிப்பு: ${t.notes}\n`;
+                text += `\n`;
+            });
+
+            // Fallback clipboard copy (iFrame safe)
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            showToast('வாட்ஸ்அப் அறிக்கை நகலெடுக்கப்பட்டது!');
+        }
+
+        function clearAllDataPrompt() {
+            openConfirmModal(
+                'அனைத்து கணக்குகளையும் அழிக்கவா?',
+                'சேமிக்கப்பட்ட அனைத்து நடைக்கணக்குகளும் நிரந்தரமாக நீக்கப்படும். இந்த செயலை மாற்ற முடியாது.',
+                () => {
+                    state.trips = [];
+                    saveState();
+                    renderHistory();
+                    renderTrips();
+                    showToast('அனைத்து நடைக்கணக்குகளும் அழிக்கப்பட்டன');
+                }
+            );
+        }
+
+        // ================= BOOT =================
+        window.onload = function () {
+            loadState();
+            populateDropdowns();
+            document.getElementById('input-time').value = getCurrentTimeHM();
+            updateDateUI();
+        };
+    </script>
+</body>
+</html>
